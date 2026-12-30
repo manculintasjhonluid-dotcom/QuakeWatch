@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuakeWatch | Earthquake Monitoring</title>
+<link rel="icon" href="assets/images/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <strong><img src="assets/images/favicon.svg" alt="" width="22"> QuakeWatch</strong>
+  <a href="#overview">Overview</a><a href="#map">Earthquake Map</a><a href="#events">Earthquake Events</a>
+  <a href="#philippines">Philippines</a><a href="#analytics">Analytics</a><a href="#about">About</a>
+</nav>
+<main>
+  <header>
+    <label>Data feed <select id="feed">
+      <option value="all_hour">All, past hour</option><option value="all_day" selected>All, past day</option>
+      <option value="all_week">All, past week</option><option value="2.5_day">M2.5+, past day</option>
+      <option value="4.5_day">M4.5+, past day</option></select></label>
+    <button id="refresh">Refresh now</button><span id="loader" hidden>Loading…</span><span id="stale" hidden>Data may be outdated</span>
+  </header>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="overview"><h1>Overview</h1>
+    <div class="cards">
+      <div>Total earthquakes<b id="total">–</b></div><div>Highest magnitude<b id="max">–</b></div>
+      <div>Strong (M5.0+)<b id="strong">–</b></div><div>Philippine region<b id="phCount">–</b></div>
+      <div>Last updated<b id="updated">–</b></div>
+    </div>
+    <h2>Recent activity</h2><ul id="recent" class="list"></ul>
+  </section>
+
+  <section id="map"><h1>Earthquake map</h1><button id="resetMap">Reset view</button><div id="worldMap" class="map"></div></section>
+
+  <section id="events"><h1>Earthquake events</h1>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search location" aria-label="Search location">
+      <select id="mag" aria-label="Minimum magnitude"><option value="">Any magnitude</option><option value="2">M2.0+</option><option value="4">M4.0+</option><option value="5">M5.0+</option><option value="6">M6.0+</option></select>
+      <select id="range" aria-label="Time range"><option value="">Whole feed</option><option value="1">Past hour</option><option value="6">Past 6 hours</option><option value="24">Past 24 hours</option></select>
+      <select id="sort" aria-label="Sort"><option value="time-d">Newest first</option><option value="time-a">Oldest first</option><option value="mag-d">Strongest first</option><option value="mag-a">Weakest first</option></select>
+    </div>
+    <p id="count"></p>
+    <div class="scroll"><table><thead><tr><th>Magnitude</th><th>Location</th><th>Depth (km)</th><th>Date and time</th><th>Status</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button id="more">Load more</button>
+  </section>
+
+  <section id="philippines"><h1>Philippines monitoring</h1>
+    <p>Approximate regional selection (4.5–21.5° N, 116–127° E), not an official PHIVOLCS boundary. Events inside it did not necessarily originate in Philippine territory.</p>
+    <div class="cards"><div>Events in region<b id="phTotal">–</b></div><div>Highest magnitude<b id="phMax">–</b></div></div>
+    <div id="phMap" class="map"></div>
+    <div class="filters"><input id="phSearch" type="search" placeholder="Search Philippine region" aria-label="Search Philippine region">
+    <select id="phMag" aria-label="Philippine minimum magnitude"><option value="">Any magnitude</option><option value="2">M2.0+</option><option value="4">M4.0+</option><option value="5">M5.0+</option></select></div>
+    <ul id="phList" class="list"></ul>
+  </section>
+
+  <section id="analytics"><h1>Analytics</h1>
+    <div class="charts">
+      <div><h2>Magnitude distribution</h2><canvas id="cMag"></canvas></div><div><h2>Activity over time</h2><canvas id="cTime"></canvas></div>
+      <div><h2>Depth distribution</h2><canvas id="cDepth"></canvas></div><div><h2>Philippines and rest of world</h2><canvas id="cRegion"></canvas></div>
+    </div>
+  </section>
+
+  <section id="about"><h1>About</h1>
+    <p>QuakeWatch is an educational earthquake monitoring and data visualization application. Earthquake information is sourced from the United States Geological Survey (USGS). This application is not an official emergency alert system. For Philippine earthquake bulletins and official safety information, refer to <a href="https://www.phivolcs.dost.gov.ph/">PHIVOLCS</a>.</p>
+  </section>
+  <footer>Data: <a href="https://earthquake.usgs.gov/">USGS</a>. Map © OpenStreetMap contributors.</footer>
+</main>
+<dialog id="details"><div id="detailBody"></div><form method="dialog"><button>Close</button></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="js/api.js"></script><script src="js/map.js"></script><script src="js/charts.js"></script><script src="js/app.js"></script>
+</body>
+</html>
